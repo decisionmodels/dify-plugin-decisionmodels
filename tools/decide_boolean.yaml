@@ -1,0 +1,72 @@
+identity:
+  name: decide_boolean
+  author: decisionmodels
+  label:
+    en_US: Decide - yes or no
+description:
+  human:
+    en_US: Answer a yes/no question about some text with a calibrated probability. Branch on answer or on your own probability threshold.
+  llm: Answers a yes/no question about the given state. Returns yes or no and the probability of yes.
+parameters:
+  - name: state
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: State
+    human_description:
+      en_US: What to judge, such as a message, a ticket or a record.
+    llm_description: Everything needed to answer the question, in full.
+  - name: question
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Question
+    human_description:
+      en_US: A yes/no question about the state, such as "Does this message need a human?"
+    llm_description: The yes/no question to answer about the state.
+  - name: yes_means
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: What "yes" means (optional)
+  - name: no_means
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: What "no" means (optional)
+  - name: model
+    type: select
+    required: false
+    default: s1-fast
+    form: form
+    label:
+      en_US: Model
+    options:
+      - value: s1-fast
+        label:
+          en_US: s1-fast (fast, low cost)
+      - value: s1-pro
+        label:
+          en_US: s1-pro (stronger, for harder decisions)
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+      description: '"yes" when the probability of yes is at least 0.5, otherwise "no".'
+    probability:
+      type: number
+      description: Probability of yes, from 0 to 1.
+    confidence:
+      type: number
+      description: Confidence in the answer (the larger of p and 1 - p).
+    decision_id:
+      type: string
+      description: Request id of the decision, for audit.
+extra:
+  python:
+    source: tools/decide_boolean.py

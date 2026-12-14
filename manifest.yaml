@@ -1,0 +1,36 @@
+version: 0.1.0
+type: plugin
+author: decisionmodels
+name: decisionmodels
+repo: https://github.com/decisionmodels/dify-plugin-decisionmodels
+label:
+  en_US: Decision Models
+  zh_Hans: Decision Models
+description:
+  en_US: Typed decisions with calibrated probabilities - pick one option, score on levels, or answer yes/no - from the Decision Models API, with an EU-only processing option. Branch on confidence with IF/ELSE.
+  zh_Hans: Decision Models API 的类型化决策工具：选项选择、等级评分、是/否判断，返回校准概率，可选仅欧盟处理。
+icon: icon.svg
+icon_dark: icon-dark.svg
+tags:
+  - agent
+  - business
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/decisionmodels.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+created_at: 2026-12-13T00:00:00Z
+privacy: PRIVACY.md
+network:
+  domains:
+    - api.decisionmodels.io
