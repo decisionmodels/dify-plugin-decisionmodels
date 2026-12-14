@@ -33,7 +33,7 @@ parameters:
     label:
       en_US: Options
     human_description:
-      en_US: 'Two or more options, one per line. Add an optional description after a colon, for example "billing: invoices and refunds".'
+      en_US: 'Two or more options, one per line. Add an optional description after a colon, for example "support: help with setup and errors".'
     llm_description: 'Two or more options, one per line; optional "label: description".'
   - name: model
     type: select
@@ -42,6 +42,8 @@ parameters:
     form: form
     label:
       en_US: Model
+    human_description:
+      en_US: 'Decision model. s1-fast is quicker and cheaper; s1-pro is stronger for harder decisions.'
     options:
       - value: s1-fast
         label:

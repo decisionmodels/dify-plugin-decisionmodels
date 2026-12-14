@@ -42,6 +42,8 @@ parameters:
     form: form
     label:
       en_US: Model
+    human_description:
+      en_US: 'Decision model. s1-fast is quicker and cheaper; s1-pro is stronger for harder decisions.'
     options:
       - value: s1-fast
         label:

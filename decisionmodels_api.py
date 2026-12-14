@@ -22,7 +22,7 @@ def split_lines(text: str) -> list[str]:
 
 
 def _label_and_description(line: str) -> tuple[str, str | None]:
-    """'billing: invoices and refunds' -> ('billing', 'invoices and refunds'); 'billing' -> ('billing', None)."""
+    """'support: help with setup' -> ('support', 'help with setup'); 'support' -> ('support', None)."""
     label, sep, description = line.partition(":")
     return (label.strip(), description.strip() or None) if sep else (line, None)
 

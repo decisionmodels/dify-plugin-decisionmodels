@@ -3,6 +3,7 @@ type: plugin
 author: decisionmodels
 name: decisionmodels
 repo: https://github.com/decisionmodels/dify-plugin-decisionmodels
+contact: info@decisionmodels.io
 label:
   en_US: Decision Models
   zh_Hans: Decision Models
@@ -22,6 +23,7 @@ plugins:
     - provider/decisionmodels.yaml
 meta:
   version: 0.0.1
+  minimum_dify_version: 1.21.0
   arch:
     - amd64
     - arm64

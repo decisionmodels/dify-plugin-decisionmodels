@@ -32,12 +32,16 @@ parameters:
     form: form
     label:
       en_US: What "yes" means (optional)
+    human_description:
+      en_US: 'Optional. Explain in a few words what a "yes" answer stands for.'
   - name: no_means
     type: string
     required: false
     form: form
     label:
       en_US: What "no" means (optional)
+    human_description:
+      en_US: 'Optional. Explain in a few words what a "no" answer stands for.'
   - name: model
     type: select
     required: false
@@ -45,6 +49,8 @@ parameters:
     form: form
     label:
       en_US: Model
+    human_description:
+      en_US: 'Decision model. s1-fast is quicker and cheaper; s1-pro is stronger for harder decisions.'
     options:
       - value: s1-fast
         label:
