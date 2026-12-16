@@ -1,6 +1,6 @@
 # Decision Models for Dify
 
-Decision Models provides Dify tools for classification, scoring and yes/no decisions with probabilities.
+Decision Models provides Dify tools for classification, scoring and yes/no decisions with probabilities. New connections use the Decision Models API hosted in the EU.
 
 Source code and helper tests: [github.com/decisionmodels/dify-plugin-decisionmodels](https://github.com/decisionmodels/dify-plugin-decisionmodels).
 
@@ -13,8 +13,10 @@ For questions about the plugin, email info@decisionmodels.io.
 | Decide - yes or no | `state`, `question`, optional `yes_means` / `no_means` | `answer`, `probability`, `confidence`, `decision_id` |
 
 ## Setup after installation
-1. Create an API key in the Decision Models dashboard and accept the DPA there (EU tier requests fail with HTTP 403 `dpa_acceptance_required` until it is accepted).
-2. In Dify, open Plugins, select Decision Models, and choose Authorize. Enter the key and select "EU only" to use the EU tier. Authorizing makes one short connection-test decision, which uses API credit. An empty balance or missing EU DPA acceptance can prevent authorization.
+1. Create an API key in the Decision Models dashboard and accept the data processing agreement there.
+2. In Dify, open Plugins, select Decision Models, and choose Authorize. Enter the key. Authorizing makes one short connection-test decision, which uses API credit. An empty balance or missing agreement acceptance can prevent authorization.
+
+Connections saved before version 0.1.1 retain their previous routing while their account allows it. To switch a saved workflow to EU hosting, add a new connection with an API key enabled for EU hosting and select it in the workflow.
 
 ## Connection requirements
 The plugin needs outbound HTTPS (port 443) access from the Dify plugin daemon to the endpoint `https://api.decisionmodels.io` (the only network host it contacts). If your Dify installation routes traffic through a proxy or firewall, allow that host.

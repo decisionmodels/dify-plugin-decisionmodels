@@ -13,6 +13,7 @@ class BuildRequest(unittest.TestCase):
         headers, body = api.build_request({"api_key": "KEY", "region": "eu"}, "hello", q, "s1-pro")
         self.assertEqual(headers["S1-Region"], "eu")
         self.assertEqual(headers["Authorization"], "Bearer KEY")
+        self.assertEqual(headers["User-Agent"], "dify-plugin-decisionmodels/0.1.1")
         self.assertEqual(body["model"], "s1-pro")
         self.assertEqual(body["questions"]["q"]["criteria"], {"billing": "invoices", "support": None, "sales": None})
         json.dumps(body)
@@ -20,6 +21,10 @@ class BuildRequest(unittest.TestCase):
     def test_key_default_region_sends_no_header(self):
         headers, _ = api.build_request({"api_key": "KEY", "region": "key_default"}, "x", api.boolean_question("ok?"), "s1-fast")
         self.assertNotIn("S1-Region", headers)
+
+    def test_saved_global_region_remains_compatible(self):
+        headers, _ = api.build_request({"api_key": "KEY", "region": "global"}, "x", api.boolean_question("ok?"), "s1-fast")
+        self.assertEqual(headers["S1-Region"], "global")
 
     def test_default_region_is_eu_and_unknown_model_falls_back(self):
         headers, body = api.build_request({"api_key": "KEY"}, "x", api.boolean_question("ok?"), "gpt-4")

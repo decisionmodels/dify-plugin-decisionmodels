@@ -7,9 +7,9 @@ without dify_plugin or network access.
 from typing import Any
 
 BASE_URL = "https://api.decisionmodels.io"
-CLIENT = "dify-plugin-decisionmodels/0.1.0"
+CLIENT = "dify-plugin-decisionmodels/0.1.1"
 QUESTION_KEY = "q"
-REGIONS = {"eu": "eu", "global": "global"}  # "key_default" sends no S1-Region header
+REGIONS = {"eu": "eu", "global": "global"}
 MODELS = ("s1-fast", "s1-pro")
 
 
@@ -55,6 +55,8 @@ def build_request(credentials: dict[str, Any], state: str, question: dict[str, A
     if not credentials.get("api_key"):
         raise DecisionModelsError("Decision Models API key is not configured.")
     headers = {"Authorization": f"Bearer {credentials['api_key']}", "User-Agent": CLIENT}
+    # New connections omit region and use EU hosting. Preserve the routing of saved
+    # connections during the transition, including key_default (no S1-Region header).
     region = REGIONS.get(credentials.get("region") or "eu")
     if region:
         headers["S1-Region"] = region

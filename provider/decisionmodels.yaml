@@ -4,7 +4,7 @@ identity:
   label:
     en_US: Decision Models
   description:
-    en_US: Calibrated choice, score and yes/no decisions for workflow branching.
+    en_US: Calibrated choice, score and yes/no decisions for workflow branching, hosted in the EU.
   icon: icon.svg
   icon_dark: icon-dark.svg
   tags:
@@ -21,24 +21,6 @@ credentials_for_provider:
     help:
       en_US: Create a key in the Decision Models dashboard.
     url: https://decisionmodels.io/dashboard
-  region:
-    type: select
-    required: false
-    default: eu
-    label:
-      en_US: Processing region
-    options:
-      - value: eu
-        label:
-          en_US: EU only (EU tier, GDPR DPA)
-      - value: global
-        label:
-          en_US: Global (peer-to-peer tier)
-      - value: key_default
-        label:
-          en_US: Use the key's default tier
-    help:
-      en_US: Sent as the S1-Region header. A key that may not use the chosen tier gets HTTP 403 tier_not_allowed.
 tools:
   - tools/decide_choice.yaml
   - tools/decide_score.yaml

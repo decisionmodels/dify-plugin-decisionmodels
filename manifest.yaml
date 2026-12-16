@@ -1,4 +1,4 @@
-version: 0.1.0
+version: 0.1.1
 type: plugin
 author: decisionmodels
 name: decisionmodels
@@ -8,8 +8,8 @@ label:
   en_US: Decision Models
   zh_Hans: Decision Models
 description:
-  en_US: Typed decisions with calibrated probabilities - pick one option, score on levels, or answer yes/no - from the Decision Models API, with an EU-only processing option. Branch on confidence with IF/ELSE.
-  zh_Hans: Decision Models API 的类型化决策工具：选项选择、等级评分、是/否判断，返回校准概率，可选仅欧盟处理。
+  en_US: Typed decisions with calibrated probabilities from the Decision Models API, hosted in the EU. Pick one option, score on levels, or answer yes/no. Branch on confidence with IF/ELSE.
+  zh_Hans: 由托管在欧盟的 Decision Models API 提供类型化决策工具，支持选项选择、等级评分和是/否判断，并返回校准概率。
 icon: icon.svg
 icon_dark: icon-dark.svg
 tags:
